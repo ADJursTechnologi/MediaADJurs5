@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analítica Web - ADJurs Group</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2A5B84;  /* Azul corporativo */
+            --secondary: #F7931E; /* Naranja acento */
+            --light: #F5F7FA;
+            --dark: #2D3748;
+            --gray: #718096;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fff;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header */
+        header {
+            background-color: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo {
+            height: 50px;
+        }
+        
+        /* Navigation */
+        nav {
+            display: flex;
+            align-items: center;
+        }
+        
+        .nav-link {
+            color: var(--dark);
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: 600;
+            font-size: 1rem;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: var(--primary);
+        }
+        
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s ease;
+        }
+        
+        .nav-link:hover::after {
+            width: 100%;
+        }
+        
+        /* Hero */
+        .hero {
+            background: linear-gradient(135deg, var(--primary) 0%, #1E3A8A 100%);
+            color: white;
+            padding: 100px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            opacity: 0.15;
+            z-index: 0;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            opacity: 0.9;
+        }
+        
+        .btn {
+            display: inline-block;
+            background-color: var(--secondary);
+            color: white;
+            padding: 14px 32px;
+            border-radius: 4px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(247, 147, 30, 0.3);
+        }
+        
+        .btn:hover {
+            background-color: #E07C0C;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(247, 147, 30, 0.4);
+        }
+        
+        /* Content Section */
+        .analytics {
+            padding: 100px 0;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary);
+            bottom: -12px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--gray);
+            font-size: 1.1rem;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        
+        .analytics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .analytics-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            padding: 30px;
+            text-align: center;
+        }
+        
+        .analytics-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(0,0,0,0.12);
+        }
+        
+        .analytics-icon {
+            font-size: 3rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .analytics-card h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+        
+        .analytics-card p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        /* About Us Section */
+        .about-analytics {
+            background-color: var(--light);
+            padding: 100px 0;
+        }
+        
+        .about-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+        
+        .about-img {
+            flex: 1;
+            min-width: 300px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .about-img img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .about-text {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .about-text h3 {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+        }
+        
+        .about-text p {
+            color: var(--gray);
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        /* Process Section */
+        .process {
+            padding: 80px 0;
+        }
+        
+        .process-steps {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .step {
+            display: flex;
+            margin-bottom: 40px;
+            align-items: flex-start;
+        }
+        
+        .step-number {
+            background-color: var(--secondary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-right: 20px;
+            flex-shrink: 0;
+            font-size: 1.2rem;
+        }
+        
+        .step-content h3 {
+            color: var(--primary);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+        
+        .step-content p {
+            color: var(--gray);
+            line-height: 1.7;
+        }
+        
+        /* Footer */
+        footer {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), 
+                        url('https://i.ibb.co/pGtNDgn/ADJlogo.jpg') no-repeat center center/cover;
+            color: white;
+            padding: 80px 0 40px;
+            text-align: center;
+            position: relative;
+        }
+
+        footer .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .footer-logo {
+            height: 60px;
+            margin-bottom: 30px;
+        }
+        
+        .footer-links {
+            margin-bottom: 30px;
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 25px;
+        }
+        
+        .footer-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            padding: 8px 0;
+            position: relative;
+        }
+        
+        .footer-links a:hover {
+            color: var(--secondary);
+        }
+        
+        .footer-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            bottom: 0;
+            left: 0;
+            transition: width 0.3s;
+        }
+        
+        .footer-links a:hover::after {
+            width: 100%;
+        }
+        
+        .copyright {
+            color: rgba(255,255,255,0.8);
+            font-size: 0.95rem;
+            margin-top: 30px;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .about-container {
+                flex-direction: column;
+            }
+            
+            footer {
+                padding: 60px 0 30px;
+            }
+            
+            .footer-links {
+                gap: 15px;
+                flex-direction: column;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .header-content {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            nav {
+                margin-top: 15px;
+            }
+            
+            .nav-link {
+                margin-left: 10px;
+                margin-right: 10px;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .btn {
+                padding: 12px 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-content">
+            <!-- Logo -->
+            <img src="https://i.ibb.co/Mk8Fzb0Z/ADJgroup2.jpg" alt="ADJurs Group" class="logo">
+            <nav>
+                <a href="#servicios" class="nav-link">Servicios</a>
+                <a href="#nosotros" class="nav-link">Nuestro Equipo</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="container hero-content">
+            <h1>Analítica Web para Decisiones Inteligentes</h1>
+            <p>Monitoreo y análisis de datos para medir el rendimiento de tus campañas y tomar decisiones basadas en datos concretos.</p>
+            <a href="#contacto" class="btn">Saber más</a>
+        </div>
+    </section>
+
+    <!-- Analytics Services Section -->
+    <section class="analytics" id="servicios">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestros Servicios de Analítica</h2>
+                <p>Transformamos datos en insights accionables para tu negocio</p>
+            </div>
+            
+            <div class="analytics-grid">
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Análisis de Rendimiento</h3>
+                    <p>Evaluación detallada del tráfico web, comportamiento de usuarios y conversiones para identificar oportunidades de mejora.</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-funnel-dollar"></i>
+                    </div>
+                    <h3>Optimización de Conversiones</h3>
+                    <p>Análisis de embudos de conversión y pruebas A/B para maximizar la efectividad de tus páginas y campañas.</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>Segmentación de Audiencia</h3>
+                    <p>Identificación de patrones de comportamiento y creación de segmentos para personalizar tus estrategias de marketing.</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-search-dollar"></i>
+                    </div>
+                    <h3>Análisis SEO</h3>
+                    <p>Monitoreo de palabras clave, rendimiento en búsquedas y oportunidades para mejorar tu posicionamiento orgánico.</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-ad"></i>
+                    </div>
+                    <h3>Análisis de Campañas</h3>
+                    <p>Evaluación del ROI de tus campañas publicitarias en diferentes canales para optimizar tu inversión en marketing.</p>
+                </div>
+                
+                <div class="analytics-card">
+                    <div class="analytics-icon">
+                        <i class="fas fa-file-alt"></i>
+                    </div>
+                    <h3>Reportes Personalizados</h3>
+                    <p>Creación de dashboards y reportes automatizados con las métricas más relevantes para tu negocio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Analytics Team -->
+    <section class="about-analytics" id="nosotros">
+        <div class="container">
+            <div class="about-container">
+                <div class="about-img">
+                    <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="Equipo de Analítica ADJurs">
+                </div>
+                <div class="about-text">
+                    <h3>Nuestro Enfoque en Analítica</h3>
+                    <p>En ADJurs Group combinamos herramientas tecnológicas avanzadas con experiencia analítica para ayudarte a entender el comportamiento de tus clientes y el rendimiento de tus estrategias digitales.</p>
+                    <p>Nuestro equipo de analistas certificados no solo recopila datos, sino que los transforma en información valiosa y recomendaciones claras para mejorar tus resultados. Utilizamos plataformas como Google Analytics, Google Tag Manager, Hotjar y otras herramientas especializadas.</p>
+                    <p>Creemos en la analítica como un proceso continuo de aprendizaje y optimización. Más que números, entregamos insights accionables que te ayudarán a tomar mejores decisiones de negocio.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process Section -->
+    <section class="process">
+        <div class="container">
+            <div class="section-title">
+                <h2>Nuestro Proceso Analítico</h2>
+                <p>Metodología estructurada para extraer el máximo valor de tus datos</p>
+            </div>
+            
+            <div class="process-steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-content">
+                        <h3>Definición de Objetivos</h3>
+                        <p>Identificamos tus KPIs clave y las métricas que realmente importan para tu negocio.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-content">
+                        <h3>Implementación Técnica</h3>
+                        <p>Configuramos las herramientas de analítica con la segmentación y seguimiento adecuados.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-content">
+                        <h3>Recolección de Datos</h3>
+                        <p>Recopilamos información precisa y relevante sobre el comportamiento de tus usuarios.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-content">
+                        <h3>Análisis e Interpretación</h3>
+                        <p>Transformamos datos crudos en insights comprensibles y accionables.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-content">
+                        <h3>Presentación de Resultados</h3>
+                        <p>Comunicamos hallazgos clave en reportes claros y visualmente atractivos.</p>
+                    </div>
+                </div>
+                
+                <div class="step">
+                    <div class="step-number">6</div>
+                    <div class="step-content">
+                        <h3>Optimización Continua</h3>
+                        <p>Implementamos mejoras basadas en datos y monitoreamos su impacto.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <img src="https://i.ibb.co/QFgf05dp/ADJportada.jpg" alt="ADJurs Group" class="footer-logo">
+            <div class="footer-links">
+                <a href="#servicios">Servicios</a>
+                <a href="#nosotros">Nuestro Equipo</a>
+                <a href="https://adrielduran.github.io/pol-ticapriv">Política de Privacidad</a>
+            </div>
+            <p class="copyright">© 2025 ADJurs Group. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+</body>
+</html>
